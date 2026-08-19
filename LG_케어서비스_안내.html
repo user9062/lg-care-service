@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>LG 케어서비스 안내 | 매장 직원용</title>
+<style>
+:root{
+  --lg-red:#A50034; --lg-red-dark:#7A0027; --lg-red-soft:#FCEFF3;
+  --ink:#14161A; --ink-2:#3D434D; --ink-3:#6B7280;
+  --line:#E5E7EB; --line-2:#F0F1F3; --bg:#F6F7F9; --card:#FFFFFF;
+  --ok:#0B7A5B; --ok-soft:#E8F5F0;
+  --shadow-s:0 1px 2px rgba(16,20,28,.06),0 1px 3px rgba(16,20,28,.05);
+  --shadow-m:0 4px 12px rgba(16,20,28,.07),0 2px 4px rgba(16,20,28,.04);
+  --shadow-l:0 12px 32px rgba(16,20,28,.10),0 4px 8px rgba(16,20,28,.05);
+  --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.6;
+  -webkit-font-smoothing:antialiased; word-break:keep-all;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+/* ---------- HEADER ---------- */
+.hdr{
+  position:sticky; top:0; z-index:50; background:#fff;
+  border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top);
+}
+.hdr-in{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;cursor:pointer;flex-shrink:0}
+.brand-mark{
+  width:38px;height:38px;border-radius:50%;background:var(--lg-red);
+  display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;
+  letter-spacing:.5px;flex-shrink:0
+}
+.brand-txt strong{display:block;font-size:15.5px;font-weight:750;letter-spacing:-.3px;line-height:1.25}
+.brand-txt span{display:block;font-size:11.5px;color:var(--ink-3);font-weight:500;letter-spacing:-.1px}
+.hdr-spacer{flex:1}
+.hdr-badge{
+  font-size:11.5px;font-weight:650;color:var(--lg-red);background:var(--lg-red-soft);
+  padding:6px 12px;border-radius:99px;white-space:nowrap;border:1px solid rgba(165,0,52,.12)
+}
+/* search */
+.search-wrap{position:relative;flex:0 1 300px;min-width:0}
+.search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink-3);pointer-events:none}
+#search{
+  width:100%;padding:10px 34px 10px 36px;border:1.5px solid var(--line);border-radius:99px;
+  font-size:14px;background:var(--bg);outline:none;transition:.15s;color:var(--ink)
+}
+#search:focus{border-color:var(--lg-red);background:#fff;box-shadow:0 0 0 3px rgba(165,0,52,.08)}
+#search::placeholder{color:#9CA3AF}
+#search::-webkit-search-cancel-button,#search::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:22px;height:22px;
+  border-radius:50%;background:#D1D5DB;color:#fff;display:none;place-items:center;font-size:13px;line-height:1}
+.search-clear.on{display:grid}
+
+/* ---------- LAYOUT ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+.view{display:none;animation:fade .28s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- HERO ---------- */
+.hero{margin-bottom:26px}
+.hero h1{font-size:26px;font-weight:780;letter-spacing:-.7px;margin:0 0 7px;line-height:1.3}
+.hero p{margin:0;color:var(--ink-3);font-size:14.5px}
+.hero .kbd{background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;font-size:12.5px;color:var(--ink-2);font-weight:600}
+
+/* ---------- ICON GRID ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:26px 20px 20px;text-align:center;box-shadow:var(--shadow-s);
+  transition:transform .18s cubic-bezier(.2,.8,.3,1),box-shadow .18s,border-color .18s;
+  position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center
+}
+.tile::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--lg-red);
+  transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.tile:hover{transform:translateY(-4px);box-shadow:var(--shadow-l);border-color:#D6D9DE}
+.tile:hover::before{transform:scaleX(1)}
+.tile:active{transform:translateY(-1px)}
+.tile-no{position:absolute;top:12px;left:14px;font-size:13px;color:#C9CDD4;font-weight:700}
+.tile-ico{
+  width:78px;height:78px;border-radius:20px;background:linear-gradient(160deg,#FDF2F5,#F7F8FA);
+  display:grid;place-items:center;margin-bottom:14px;border:1px solid #F0E4E9;transition:.2s
+}
+.tile:hover .tile-ico{background:linear-gradient(160deg,#FBE4EC,#FDF2F5);border-color:#F0D2DC}
+.tile-ico svg{width:44px;height:44px;stroke:var(--lg-red);fill:none;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round}
+.tile-name{font-size:17px;font-weight:730;letter-spacing:-.4px;margin-bottom:3px}
+.tile-sub{font-size:12.5px;color:var(--ink-3);margin-bottom:13px;min-height:19px}
+.tile-tiers{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:auto}
+.chip{
+  font-size:11px;font-weight:650;padding:4px 9px;border-radius:99px;
+  background:var(--line-2);color:var(--ink-2);white-space:nowrap;border:1px solid var(--line)
+}
+.chip.p{background:var(--lg-red);color:#fff;border-color:var(--lg-red)}
+/* ---------- DETAIL ---------- */
+.back{
+  display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:620;color:var(--ink-2);
+  padding:9px 15px 9px 11px;border-radius:99px;background:#fff;border:1px solid var(--line);
+  box-shadow:var(--shadow-s);margin-bottom:20px;transition:.15s
+}
+.back:hover{color:var(--lg-red);border-color:#E8C4D2;background:var(--lg-red-soft)}
+.back svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.d-head{display:flex;align-items:center;gap:18px;margin-bottom:22px;flex-wrap:wrap}
+.d-ico{width:64px;height:64px;border-radius:18px;background:linear-gradient(160deg,#FBE4EC,#FDF2F5);
+  display:grid;place-items:center;border:1px solid #F0D2DC;flex-shrink:0}
+.d-ico svg{width:36px;height:36px;stroke:var(--lg-red);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.d-title h2{margin:0;font-size:25px;font-weight:780;letter-spacing:-.7px;line-height:1.25}
+.d-title p{margin:2px 0 0;color:var(--ink-3);font-size:14px}
+
+/* mode toggle */
+.modes{display:inline-flex;background:#EBEDF0;border-radius:11px;padding:4px;gap:3px;margin-bottom:20px}
+.mode{padding:8px 18px;border-radius:8px;font-size:13.5px;font-weight:650;color:var(--ink-2);transition:.15s;white-space:nowrap}
+.mode.on{background:#fff;color:var(--lg-red);box-shadow:var(--shadow-s)}
+
+/* tier tabs */
+.tabs{display:flex;gap:9px;margin-bottom:20px;flex-wrap:wrap}
+.tab{
+  padding:11px 21px;border-radius:11px;font-size:14.5px;font-weight:680;letter-spacing:-.3px;
+  background:#fff;border:1.5px solid var(--line);color:var(--ink-2);transition:.16s;
+  display:flex;align-items:center;gap:7px;box-shadow:var(--shadow-s)
+}
+.tab:hover{border-color:#D6D9DE}
+.tab.on{background:var(--lg-red);border-color:var(--lg-red);color:#fff;box-shadow:0 4px 12px rgba(165,0,52,.24)}
+.tab .rank{
+  font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:5px;
+  background:var(--line-2);color:var(--ink-3);letter-spacing:.3px
+}
+.tab.on .rank{background:rgba(255,255,255,.22);color:#fff}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden;box-shadow:var(--shadow-s);display:flex;flex-direction:column}
+.card-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line-2);background:#FCFCFD}
+.card-h .ci{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--lg-red-soft);flex-shrink:0}
+.card-h .ci svg{width:17px;height:17px;stroke:var(--lg-red);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.card-h h3{margin:0;font-size:14.5px;font-weight:720;letter-spacing:-.3px}
+.card-b{padding:15px 18px 17px;flex:1}
+.card-b ul{margin:0;padding:0;list-style:none}
+.card-b li{position:relative;padding:6px 0 6px 19px;font-size:14.5px;color:var(--ink-2);line-height:1.55}
+.card-b li+li{border-top:1px dashed var(--line-2)}
+.card-b li::before{content:"";position:absolute;left:3px;top:14px;width:5px;height:5px;border-radius:50%;background:var(--lg-red)}
+.card-b .none{margin:0;color:#9CA3AF;font-size:14px;padding:6px 0;font-style:normal}
+.card-b .none::before{display:none}
+.same-tag{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ok);background:var(--ok-soft);
+  padding:2px 7px;border-radius:5px;margin-left:6px;vertical-align:1px;border:1px solid #CDE9E0}
+mark{background:#FFE9A8;color:inherit;border-radius:3px;padding:0 2px;font-weight:600}
+
+/* compare table */
+.tbl-scroll{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-s);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th,td{padding:14px 16px;text-align:left;vertical-align:top;font-size:14px;border-bottom:1px solid var(--line-2)}
+thead th{
+  background:#FAFAFB;font-size:13.5px;font-weight:720;color:var(--ink);position:sticky;top:0;
+  border-bottom:2px solid var(--line);white-space:nowrap
+}
+thead th:first-child{width:132px;color:var(--ink-3);font-size:12.5px;font-weight:650}
+thead th.hi{color:var(--lg-red)}
+tbody th{
+  background:#FCFCFD;font-weight:680;font-size:13.5px;color:var(--ink);white-space:nowrap;
+  border-right:1px solid var(--line-2)
+}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:none}
+td .l{display:block;padding:2px 0 2px 13px;position:relative;color:var(--ink-2);line-height:1.5}
+td .l::before{content:"";position:absolute;left:2px;top:10px;width:4px;height:4px;border-radius:50%;background:#C4C9D0}
+td.dim{color:#B0B5BD}
+td.hi{background:#FFFBFC}
+
+/* glossary */
+.gloss{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-s);overflow:hidden}
+.gloss-h{padding:15px 20px;font-size:14.5px;font-weight:720;display:flex;align-items:center;gap:9px;
+  border-bottom:1px solid var(--line-2);background:#FCFCFD;width:100%;text-align:left}
+.gloss-h svg{width:17px;height:17px;stroke:var(--lg-red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gloss-h .arw{margin-left:auto;transition:transform .2s;color:var(--ink-3);font-size:12px}
+.gloss.open .gloss-h .arw{transform:rotate(180deg)}
+.gloss-b{display:none;padding:6px 20px 18px}
+.gloss.open .gloss-b{display:block}
+.gloss-b dl{margin:0;display:grid;grid-template-columns:128px 1fr;gap:0}
+.gloss-b dt{font-weight:680;font-size:13.5px;color:var(--ink);padding:11px 0;border-bottom:1px solid var(--line-2)}
+.gloss-b dd{margin:0;font-size:13.5px;color:var(--ink-2);padding:11px 0;border-bottom:1px solid var(--line-2)}
+.gloss-b dl>:nth-last-child(-n+2){border-bottom:none}
+
+/* search results */
+.sr-head{font-size:14px;color:var(--ink-3);margin-bottom:16px}
+.sr-head b{color:var(--lg-red);font-weight:720}
+.sr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px;
+  box-shadow:var(--shadow-s);transition:.15s;text-align:left;width:100%;display:block}
+.sr:hover{border-color:#E8C4D2;box-shadow:var(--shadow-m)}
+.sr-t{font-size:14.5px;font-weight:700;margin-bottom:2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sr-t .pill{font-size:11px;font-weight:650;background:var(--lg-red-soft);color:var(--lg-red);padding:3px 8px;border-radius:99px}
+.sr-t .cat{font-size:12px;font-weight:600;color:var(--ink-3)}
+.sr-d{font-size:14px;color:var(--ink-2);line-height:1.55}
+.empty{text-align:center;padding:56px 20px;color:var(--ink-3)}
+.empty .e-ico{font-size:38px;margin-bottom:10px;opacity:.5}
+
+.note{margin-top:26px;font-size:12.5px;color:var(--ink-3);line-height:1.65;padding:14px 16px;
+  background:#fff;border:1px solid var(--line);border-left:3px solid var(--lg-red);border-radius:8px}
+.note b{color:var(--ink-2);font-weight:680}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .cards{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .hdr-in{flex-wrap:wrap;padding:12px 16px;gap:10px}
+  .search-wrap{flex:1 1 100%;order:3}
+  .hdr-badge{display:none}
+  .wrap{padding:20px 16px 60px}
+  .hero h1{font-size:21px}
+  .hero p{font-size:13.5px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:11px}
+  .tile{padding:20px 12px 15px}
+  .tile-ico{width:62px;height:62px;border-radius:17px;margin-bottom:11px}
+  .tile-ico svg{width:35px;height:35px}
+  .tile-name{font-size:15px}
+  .tile-sub{font-size:11.5px;min-height:17px;margin-bottom:10px}
+  .chip{font-size:10px;padding:3px 7px}
+  .d-head{gap:13px}
+  .d-ico{width:52px;height:52px;border-radius:15px}
+  .d-ico svg{width:30px;height:30px}
+  .d-title h2{font-size:20px}
+  .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:7px}
+  .tab{padding:8px 6px;font-size:13px;flex-direction:column;gap:3px;justify-content:center;text-align:center}
+  .tab .rank{font-size:9.5px;padding:1px 5px}
+  .mode{padding:7px 14px;font-size:12.5px}
+  .gloss-b dl{grid-template-columns:1fr}
+  .gloss-b dt{padding:10px 0 2px;border-bottom:none}
+  .gloss-b dd{padding:0 0 10px}
+  th,td{padding:11px 12px;font-size:13.5px}
+}
+@media print{
+  .hdr,.back,.modes,.tabs,.search-wrap{display:none!important}
+  .view{display:block!important}
+  body{background:#fff}
+  .card,.tbl-scroll{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="brand" onclick="goHome()">
+      <div class="brand-mark">LG</div>
+      <div class="brand-txt">
+        <strong>케어서비스 안내</strong>
+        <span>매장 직원용 · Care Service Guide</span>
+      </div>
+    </div>
+    <div class="hdr-spacer"></div>
+    <div class="search-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="필터, 살균, 방문관리… 검색" autocomplete="off">
+      <button class="search-clear" id="sclear" onclick="clearSearch()" aria-label="검색어 지우기">×</button>
+    </div>
+    <span class="hdr-badge">내부 안내용</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HOME -->
+  <section class="view on" id="v-home">
+    <div class="hero">
+      <h1>제품별 케어서비스 안내</h1>
+      <p>제품 아이콘을 선택하면 <span class="kbd">등급별 케어 내용</span>과 <span class="kbd">비교표</span>를 확인할 수 있습니다.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+
+    <div class="gloss" id="gloss">
+      <button class="gloss-h" onclick="document.getElementById('gloss').classList.toggle('open')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        케어서비스 항목 용어 설명
+        <span class="arw">▼</span>
+      </button>
+      <div class="gloss-b">
+        <dl>
+          <dt>방문관리</dt><dd>전문 매니저가 고객 댁을 직접 방문하여 관리하는 서비스입니다. 주기와 총 횟수는 등급에 따라 달라집니다.</dd>
+          <dt>자가관리</dt><dd>필터·부품을 고객에게 배송하여 고객이 직접 교체·관리하는 방식입니다. 방문 없이 진행됩니다.</dd>
+          <dt>필터·소모품</dt><dd>계약 기간 중 무상으로 교체 또는 제공되는 필터 및 소모품 항목입니다.</dd>
+          <dt>살균·클리닝</dt><dd>고온·고압 살균, 분해 세척 등 제품 내부 위생 관리 작업입니다.</dd>
+          <dt>성능 점검</dt><dd>작동 상태, 누수, 센서 등 제품이 정상 성능을 유지하는지 확인하는 점검입니다.</dd>
+          <dt>무상 서비스</dt><dd>A/S, 철거·재설치 등 계약 기간 내 추가 비용 없이 제공되는 서비스입니다.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>안내 시 참고</b> · 케어 주기·횟수는 제품 모델 및 계약 조건에 따라 달라질 수 있습니다. 최종 조건은 계약서 및 사내 시스템 기준을 따르며, 본 자료는 매장 내부 안내 목적으로만 사용합니다.
+    </div>
+  </section>
+
+  <!-- DETAIL -->
+  <section class="view" id="v-detail">
+    <button class="back" onclick="goHome()">
+      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg> 전체 제품
+    </button>
+    <div class="d-head">
+      <div class="d-ico" id="d-ico"></div>
+      <div class="d-title"><h2 id="d-name"></h2><p id="d-sub"></p></div>
+    </div>
+    <div class="modes">
+      <button class="mode on" id="m-tier" onclick="setMode('tier')">등급별 보기</button>
+      <button class="mode" id="m-cmp" onclick="setMode('cmp')">등급 비교표</button>
+    </div>
+    <div id="tier-view">
+      <div class="tabs" id="tabs"></div>
+      <div class="cards" id="cards"></div>
+    </div>
+    <div id="cmp-view" style="display:none"><div class="tbl-scroll"><table id="cmp"></table></div></div>
+    <div class="note">
+      <b>안내 시 참고</b> · 표기된 주기·횟수는 표준 계약(예: 6년 기준) 기준이며, 실제 계약 기간·모델에 따라 달라질 수 있습니다.
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="view" id="v-search">
+    <div class="hero"><h1 id="s-title">검색 결과</h1></div>
+    <div class="sr-head" id="s-count"></div>
+    <div id="s-list"></div>
+  </section>
+</main>
+<script>
+/* ===== 제품 아이콘 (인라인 SVG) ===== */
+const ICONS = {
+  washer:'<svg viewBox="0 0 48 48"><rect x="9" y="5" width="30" height="38" rx="4"/><circle cx="24" cy="27" r="10"/><circle cx="24" cy="27" r="4.6"/><path d="M9 14h30"/><circle cx="15.5" cy="9.7" r="1.5"/><path d="M31 8.5h4.5"/></svg>',
+  fridge:'<svg viewBox="0 0 48 48"><rect x="11" y="4" width="26" height="40" rx="4"/><path d="M11 19h26"/><path d="M16.5 11v4.5M16.5 24.5V30"/><rect x="26" y="24" width="7" height="10" rx="1.6"/><path d="M29.5 28.5v3"/></svg>',
+  water:'<svg viewBox="0 0 48 48"><path d="M12 6h24v30a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5V6z"/><path d="M12 15h24"/><path d="M24 21v6"/><path d="M24 28.5c1.9 2.6 3 4.3 3 6a3 3 0 0 1-6 0c0-1.7 1.1-3.4 3-6z"/><path d="M17 10.5h5"/></svg>',
+  purifier:'<svg viewBox="0 0 48 48"><rect x="12" y="5" width="24" height="38" rx="7"/><path d="M18 15c3.4-2.2 8.6-2.2 12 0"/><path d="M18.5 21c3.1-2 7.9-2 11 0"/><path d="M19.5 27c2.6-1.7 6.4-1.7 9 0"/><circle cx="24" cy="36" r="2.6"/></svg>',
+  aircon:'<svg viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="15" rx="4.5"/><path d="M5 21h38"/><circle cx="36" cy="16" r="1.4"/><path d="M14 31c0 3.2 3 3.2 3 6.4"/><path d="M23.5 31c0 3.7 3 3.7 3 7.4"/><path d="M33 31c0 3.2 3 3.2 3 6.4"/></svg>',
+  styler:'<svg viewBox="0 0 48 48"><rect x="9" y="5" width="30" height="38" rx="4"/><path d="M14 12h20"/><path d="M24 12v2.5"/><path d="M24 14.5 17 22h14z"/><path d="M19.5 29c0 3 2.4 3 2.4 6M26 29c0 3 2.4 3 2.4 6"/><path d="M35.5 21v6"/></svg>'
+};
+const CAT_ICONS = {
+  "방문관리":'<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><circle cx="12" cy="14.5" r="2.2"/></svg>',
+  "자가관리":'<svg viewBox="0 0 24 24"><path d="M14.7 6.3a3.7 3.7 0 0 0 4.9 4.9l-8.4 8.4a2.4 2.4 0 0 1-3.4-3.4z"/><circle cx="18" cy="6" r="2.6"/></svg>',
+  "필터·소모품":'<svg viewBox="0 0 24 24"><path d="M3 4.5h18l-7 8v7l-4 2v-9z"/></svg>',
+  "살균·클리닝":'<svg viewBox="0 0 24 24"><path d="M12 3s5.5 5.5 5.5 9.5a5.5 5.5 0 0 1-11 0C6.5 8.5 12 3 12 3z"/><path d="M12 17.5a3 3 0 0 1-3-3"/></svg>',
+  "성능 점검":'<svg viewBox="0 0 24 24"><path d="M3.5 12.5 9 18l11.5-11.5"/></svg>',
+  "무상 서비스":'<svg viewBox="0 0 24 24"><path d="M12 3.5 20 7v5.5c0 4.5-3.3 7-8 8.5-4.7-1.5-8-4-8-8.5V7z"/><path d="M9 12l2 2 4-4"/></svg>'
+};
+const CATS = ["방문관리","자가관리","필터·소모품","살균·클리닝","성능 점검","무상 서비스"];
+const RANKS = ["1등급","2등급","3등급"];
+const PRODUCTS = [
+  {
+    id: "washer", no: "①", name: "세탁기", sub: "트롬",
+    tiers: ["프리미엄", "라이트플러스", "라이트"],
+    rows: {
+      "방문관리":   ["24개월마다, 총 3회", "6개월마다, 총 12회", "6개월마다, 총 12회"],
+      "자가관리":   ["-", "-", "-"],
+      "필터·소모품": ["배수 필터 교체 (48개월차, 1회)|고무패킹 교체 (48개월차, 1회)", "배수 필터 교체 (24개월차, 1회)", "배수 필터 교체 (24개월차, 1회)"],
+      "살균·클리닝": ["배수필터 세척|세제함·스팀노즐·도어 세척", "배수필터 세척|세제함·스팀노즐·도어 세척", "배수필터 세척|세제함·스팀노즐·도어 세척"],
+      "성능 점검":  ["성능/작동 점검", "성능/작동 점검", "성능/작동 점검"],
+      "무상 서비스": ["A/S", "A/S", "A/S"]
+    }
+  },
+  {
+    id: "fridge", no: "②", name: "냉장고", sub: "STEM 얼음정수",
+    tiers: ["프리미엄", "라이트", "기본"],
+    rows: {
+      "방문관리":   ["3개월마다, 총 24회", "3개월마다, 총 24회", "3개월마다, 총 24회"],
+      "자가관리":   ["-", "-", "-"],
+      "필터·소모품": ["워터 필터 교체 (3개월마다)|퓨어프레시 필터 교체 (12개월마다)", "워터 필터 교체 (3개월마다)|퓨어프레시 필터 교체 (12개월마다)", "워터 필터 교체 (3개월마다)"],
+      "살균·클리닝": ["유로 고온살균|얼음저장통 세척|고무패킹 케어", "유로 고온살균|얼음저장통 세척|고무패킹 케어", "고온·고압 살균|얼음저장통 세척|고무패킹 케어"],
+      "성능 점검":  ["성능 점검", "-", "성능 점검"],
+      "무상 서비스": ["철거·재설치 (계약기간 내 1회), A/S", "철거·재설치 (계약기간 내 1회), A/S", "철거·재설치 (계약기간 내 1회), A/S"]
+    }
+  },
+  {
+    id: "water", no: "③", name: "정수기", sub: "",
+    tiers: ["스탠드형", "6개월형", "12개월형"],
+    rows: {
+      "방문관리":   ["3개월마다, 총 24회", "6개월마다, 총 12회", "12개월마다, 총 6회"],
+      "자가관리":   ["6개월마다 필터", "6개월마다 필터", "6개월마다 필터"],
+      "필터·소모품": ["정수 필터 교체 (주기는 제품별 상이)", "정수 필터 교체", "정수 필터 교체"],
+      "살균·클리닝": ["직수관·출수구 고온/고압 살균|물받이·필터연결부 세척", "@SAME", "@SAME"],
+      "성능 점검":  ["누수 점검|수질검사 (요청 시)", "@SAME", "@SAME"],
+      "무상 서비스": ["A/S", "A/S", "A/S"]
+    }
+  },
+  {
+    id: "purifier", no: "④", name: "공기청정기", sub: "",
+    tiers: ["프리미엄", "라이트플러스"],
+    rows: {
+      "방문관리":   ["3개월마다, 총 24회|6개월마다, 총 12회", "3개월마다, 총 24회|6개월마다, 총 12회"],
+      "자가관리":   ["12개월마다 필터", "12개월마다 필터"],
+      "필터·소모품": ["복합필터 교체 (12개월마다, 총 6회)|극세필터 교체", "복합필터 교체 (12개월마다, 총 6회)|극세필터 교체"],
+      "살균·클리닝": ["클린부스터 분해세척", "클린부스터 분해세척"],
+      "성능 점검":  ["공기질 센서 점검|성능/작동 점검", "공기질 센서 점검|성능/작동 점검"],
+      "무상 서비스": ["A/S", "A/S"]
+    }
+  },
+  {
+    id: "aircon", no: "⑤", name: "에어컨", sub: "",
+    tiers: ["프리미엄", "라이트플러스"],
+    rows: {
+      "방문관리":   ["12개월마다, 총 6회", "12개월마다, 총 6회"],
+      "자가관리":   ["-", "-"],
+      "필터·소모품": ["공기청정필터 교체 (대상 모델, 12개월차 1회)", "공기청정필터 교체 (대상 모델, 12개월차 1회)"],
+      "살균·클리닝": ["필터 세척", "필터 세척"],
+      "성능 점검":  ["설치환경·냉방·배수 성능 및 작동 점검", "설치환경·냉방·배수 성능 및 작동 점검"],
+      "무상 서비스": ["철거·재설치 (계약기간 내 1회)|A/S (냉매충전 무상)", "철거·재설치 (계약기간 내 1회)|A/S (냉매충전 무상)"]
+    }
+  },
+  {
+    id: "styler", no: "⑥", name: "스타일러", sub: "3벌",
+    tiers: ["프리미엄", "라이트", "베이직"],
+    rows: {
+      "방문관리":   ["12개월마다, 총 6회", "12개월마다, 총 6회", "-"],
+      "자가관리":   ["-", "-", "12개월마다, 총 6회"],
+      "필터·소모품": ["급/배수통 교체 (36개월차, 1회)|향기시트 제공", "-", "급/배수통 배송 (36개월차, 1회)|향기시트 배송 (12개월마다, 총 6회)"],
+      "살균·클리닝": ["급/배수통 및 기계실 입구 클리닝", "내부 및 도어 세정", "-"],
+      "성능 점검":  ["성능/작동 점검", "성능/작동 점검", "-"],
+      "무상 서비스": ["A/S", "A/S", "A/S"]
+    }
+  }
+];
+
+/* ===== 유틸 ===== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// "@SAME" = 첫 번째 등급과 동일 (원본 엑셀의 "동일" 표기)
+function resolve(p, cat, i){
+  const v = p.rows[cat][i];
+  return v === "@SAME" ? { txt: p.rows[cat][0], same: p.tiers[0] } : { txt: v, same: null };
+}
+const lines = t => String(t).split("|").map(s => s.trim()).filter(Boolean);
+const isNone = t => !t || t === "-";
+
+let cur = null, curTier = 0, mode = 'tier';
+
+/* ===== 홈 ===== */
+function renderHome(){
+  $('grid').innerHTML = PRODUCTS.map(p => `
+    <button class="tile" onclick="openProduct('${p.id}')">
+      <span class="tile-no">${p.no}</span>
+      <span class="tile-ico">${ICONS[p.id]}</span>
+      <span class="tile-name">${esc(p.name)}</span>
+      <span class="tile-sub">${p.sub ? esc(p.sub) : ''}</span>
+      <span class="tile-tiers">${p.tiers.map((t,i)=>`<span class="chip${i===0?' p':''}">${esc(t)}</span>`).join('')}</span>
+    </button>`).join('');
+}
+
+/* ===== 상세 ===== */
+function openProduct(id){
+  cur = PRODUCTS.find(p => p.id === id);
+  curTier = 0; mode = 'tier';
+  $('d-ico').innerHTML = ICONS[cur.id];
+  $('d-name').textContent = cur.no + ' ' + cur.name;
+  $('d-sub').textContent = cur.sub ? cur.sub + ' · 등급 ' + cur.tiers.length + '종' : '등급 ' + cur.tiers.length + '종';
+  setMode('tier');
+  renderTabs(); renderCards(); renderCmp();
+  show('v-detail');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function setMode(m){
+  mode = m;
+  $('m-tier').classList.toggle('on', m==='tier');
+  $('m-cmp').classList.toggle('on', m==='cmp');
+  $('tier-view').style.display = m==='tier' ? '' : 'none';
+  $('cmp-view').style.display  = m==='cmp'  ? '' : 'none';
+}
+function renderTabs(){
+  $('tabs').innerHTML = cur.tiers.map((t,i)=>`
+    <button class="tab${i===curTier?' on':''}" onclick="pickTier(${i})">
+      <span class="rank">${RANKS[i]||''}</span>${esc(t)}
+    </button>`).join('');
+}
+function pickTier(i){ curTier = i; renderTabs(); renderCards(); }
+
+function renderCards(){
+  $('cards').innerHTML = CATS.map(cat => {
+    const r = resolve(cur, cat, curTier);
+    const body = isNone(r.txt)
+      ? `<p class="none">해당 없음</p>`
+      : `<ul>${lines(r.txt).map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`;
+    return `<div class="card">
+      <div class="card-h"><span class="ci">${CAT_ICONS[cat]}</span><h3>${esc(cat)}${
+        r.same ? `<span class="same-tag">${esc(r.same)}과 동일</span>` : ''}</h3></div>
+      <div class="card-b">${body}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderCmp(){
+  const head = `<thead><tr><th>항목</th>${cur.tiers.map((t,i)=>
+    `<th class="${i===0?'hi':''}">${esc(t)}<br><span style="font-weight:600;font-size:11px;color:#9CA3AF">${RANKS[i]||''}</span></th>`).join('')}</tr></thead>`;
+  const body = `<tbody>${CATS.map(cat=>`<tr><th>${esc(cat)}</th>${
+    cur.tiers.map((_,i)=>{
+      const r = resolve(cur, cat, i);
+      if(isNone(r.txt)) return `<td class="dim${i===0?' hi':''}">해당 없음</td>`;
+      return `<td class="${i===0?'hi':''}">${lines(r.txt).map(l=>`<span class="l">${esc(l)}</span>`).join('')}${
+        r.same?`<span class="same-tag">${esc(r.same)}과 동일</span>`:''}</td>`;
+    }).join('')}</tr>`).join('')}</tbody>`;
+  $('cmp').innerHTML = head + body;
+}
+
+/* ===== 검색 ===== */
+function runSearch(q){
+  q = q.trim();
+  if(!q){ goHome(); return; }
+  const lq = q.toLowerCase();
+  const hits = [];
+  PRODUCTS.forEach(p => CATS.forEach(cat => p.tiers.forEach((tier,i)=>{
+    const r = resolve(p, cat, i);
+    if(isNone(r.txt)) return;
+    const hay = (p.name+' '+p.sub+' '+cat+' '+tier+' '+r.txt).toLowerCase();
+    if(hay.includes(lq)) hits.push({p,cat,tier,txt:r.txt});
+  })));
+  $('s-title').textContent = `"${q}" 검색 결과`;
+  $('s-count').innerHTML = hits.length
+    ? `총 <b>${hits.length}건</b>이 검색되었습니다.`
+    : '';
+  $('s-list').innerHTML = hits.length ? hits.map(h=>`
+    <button class="sr" onclick="openProduct('${h.p.id}')">
+      <div class="sr-t">${esc(h.p.name)}<span class="pill">${esc(h.tier)}</span><span class="cat">${esc(h.cat)}</span></div>
+      <div class="sr-d">${hl(lines(h.txt).join(' · '), q)}</div>
+    </button>`).join('')
+    : `<div class="empty"><div class="e-ico">🔍</div><p><b>검색 결과가 없습니다.</b><br>제품명, 등급명 또는 '필터', '살균', '점검' 등으로 검색해 보세요.</p></div>`;
+  show('v-search');
+}
+function hl(text, q){
+  const e = esc(text);
+  const rx = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'gi');
+  return e.replace(rx, '<mark>$1</mark>');
+}
+function clearSearch(){ $('search').value=''; $('sclear').classList.remove('on'); goHome(); }
+
+/* ===== 뷰 전환 ===== */
+function show(id){ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on', v.id===id)); }
+function goHome(){ show('v-home'); window.scrollTo({top:0,behavior:'instant'}); }
+
+/* ===== 초기화 ===== */
+renderHome();
+let t;
+$('search').addEventListener('input', e=>{
+  $('sclear').classList.toggle('on', !!e.target.value);
+  clearTimeout(t); t = setTimeout(()=>runSearch(e.target.value), 180);
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ if($('search').value) clearSearch(); else goHome(); }
+  if(e.key==='/' && document.activeElement!==$('search')){ e.preventDefault(); $('search').focus(); }
+});
+</script>
+</body>
+</html>
